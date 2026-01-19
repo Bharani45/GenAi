@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: linkedin-generator
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    # Optional: This saves the feedback.json file to your computer
+    # so data isn't lost when you stop the container.
+    volumes:
+      - ./feedback.json:/app/feedback.json
