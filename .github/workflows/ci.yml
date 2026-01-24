@@ -34,16 +34,21 @@ jobs:
     - name: Deploy to EC2
       uses: appleboy/ssh-action@v0.1.6
       with:
-        host: ${{ secrets.EC2_IP }}              # your EC2 public IP
-        username: ubuntu                          # your EC2 user
-        key: ${{ secrets.EC2_SSH_KEY }}          # private SSH key in GitHub secrets
+        host: ${{ secrets.EC2_IP }}
+        username: ubuntu
+        key: ${{ secrets.EC2_SSH_KEY }}
         script: |
-          cd /home/ubuntu/linkedin-generator     # folder where app lives
+          mkdir -p /home/ubuntu/linkedin-generator
+          cd /home/ubuntu/linkedin-generator
+
           docker pull ${{ secrets.DOCKER_USERNAME }}/linkedin-post-generator:latest
+
           docker stop linkedin-generator || true
           docker rm linkedin-generator || true
+
           docker run -d \
             --name linkedin-generator \
+            --restart unless-stopped \
             -p 8501:8501 \
             --env-file /home/ubuntu/linkedin-generator/.env \
             ${{ secrets.DOCKER_USERNAME }}/linkedin-post-generator:latest
