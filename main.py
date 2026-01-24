@@ -24,7 +24,7 @@ if 'post' not in st.session_state:
 
 def main():
     st.set_page_config(page_title="Lord Bharani", layout="wide")
-    st.title("Lord Bharani ✍️")
+    st.title("LinkedIn Post Generator ✍️")
 
     # Layout
     col1, col2, col3, col4 = st.columns(4)
