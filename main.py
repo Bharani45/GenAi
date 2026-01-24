@@ -48,7 +48,6 @@ def main():
             selected_length, selected_language, selected_tag, selected_tone
         )
 
-    # Show result if post exists
     if st.session_state.post:
         st.subheader("Generated Post ✨")
         st.text_area("Preview", value=st.session_state.post, height=200)
